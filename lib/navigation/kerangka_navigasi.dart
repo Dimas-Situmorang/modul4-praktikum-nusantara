@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../pages/app_pages.dart';
 import 'app_routes.dart';
@@ -31,7 +31,7 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
     builder: (context, box) {
       final wide = box.maxWidth >= 600;
       return Scaffold(
-        appBar: AppBar(title: Text('Nusantara Cerdas • ' + labels[index])),
+        appBar: AppBar(title: Text('Nusantara Cerdas • ${labels[index]}')),
         body: Row(
           children: [
             if (wide)

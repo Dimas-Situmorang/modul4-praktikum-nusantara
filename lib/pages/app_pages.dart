@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -84,7 +84,7 @@ class _FormulirPageState extends State<FormulirPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text('Formulir ' + widget.bidang)),
+    appBar: AppBar(title: Text('Formulir ${widget.bidang}')),
     body: ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -124,12 +124,20 @@ class _FormulirPageState extends State<FormulirPage> {
           'Sesi kunjungan',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
-        ...['Pagi', 'Siang', 'Sore'].map(
-          (value) => RadioListTile<String>(
-            title: Text(value),
-            value: value,
-            groupValue: sesi,
-            onChanged: (v) => setState(() => sesi = v ?? 'Pagi'),
+        RadioGroup<String>(
+          groupValue: sesi,
+          onChanged: (value) {
+            if (value != null) setState(() => sesi = value);
+          },
+          child: Column(
+            children: ['Pagi', 'Siang', 'Sore']
+                .map(
+                  (value) => RadioListTile<String>(
+                    title: Text(value),
+                    value: value,
+                  ),
+                )
+                .toList(),
           ),
         ),
         const SizedBox(height: 8),
@@ -161,7 +169,7 @@ class WargaPage extends StatelessWidget {
           'Riwayat pengajuan',
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
-        Text('Total pengajuan: ' + model.total.toString()),
+        Text('Total pengajuan: ${model.total}'),
         if (model.items.isEmpty)
           const Card(child: ListTile(title: Text('Belum ada pengajuan'))),
         ...model.items.map(
@@ -185,7 +193,7 @@ class WargaPage extends StatelessWidget {
                       : Icons.assignment_outlined,
                 ),
                 title: Text(item.bidang),
-                subtitle: Text(item.nama + ' • sesi ' + item.sesi),
+                subtitle: Text('${item.nama} • sesi ${item.sesi}'),
                 trailing: Text(item.selesai ? 'Selesai' : 'Diproses'),
               ),
             ),
@@ -216,9 +224,9 @@ class DetailPengajuanPage extends StatelessWidget {
           Text(item.nama, style: Theme.of(context).textTheme.headlineSmall),
           Text(item.email),
           const SizedBox(height: 16),
-          Text('Bidang: ' + item.bidang),
-          Text('Sesi: ' + item.sesi),
-          Text('Status: ' + (item.selesai ? 'Selesai' : 'Diproses')),
+          Text('Bidang: ${item.bidang}'),
+          Text('Sesi: ${item.sesi}'),
+          Text('Status: ${item.selesai ? 'Selesai' : 'Diproses'}'),
         ],
       ),
     ),
@@ -312,7 +320,7 @@ class PetaPage extends StatelessWidget {
     LatLng(-6.9275, 107.6041),
   ];
   @override
-  Widget build(BuildContext context) => googleMapsApiKey.isNotEmpty
+  Widget build(BuildContext context) => googleMapsEnabled
       ? GoogleMap(
           initialCameraPosition: const CameraPosition(
             target: LatLng(-6.9147, 107.6098),
@@ -321,10 +329,10 @@ class PetaPage extends StatelessWidget {
           markers: {
             for (var i = 0; i < locations.length; i++)
               Marker(
-                markerId: MarkerId('kantor-' + i.toString()),
+                markerId: MarkerId('kantor-$i'),
                 position: locations[i],
                 infoWindow: InfoWindow(
-                  title: 'Kantor layanan ' + (i + 1).toString(),
+                  title: 'Kantor layanan ${i + 1}',
                 ),
               ),
           },
@@ -499,6 +507,6 @@ class HalamanTidakDikenal extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Route tidak ditemukan')),
-    body: Center(child: Text('Route ' + route + ' tidak terdaftar.')),
+    body: Center(child: Text('Route $route tidak terdaftar.')),
   );
 }
